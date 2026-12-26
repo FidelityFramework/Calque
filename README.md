@@ -1,10 +1,8 @@
 # Calque
 
-Calque formats Clef source. It is a focused fork of
-[Fantomas](https://github.com/fsprojects/fantomas), with a library, incremental
-formatting API and CLI hosted on .NET 10. It retains Fantomas's Oak syntax tree,
-comment and trivia handling, and printing pipeline, adapted to Clef's source
-conventions.
+Calque is an F# formatter for Clef source, derived from [Fantomas](https://github.com/fsprojects/fantomas). Its [CLI](src/Calque/Calque.fsproj) and formatting libraries target .NET 10. The self-hosted Clef compiler does not need Calque to compile a program.
+
+The formatter adapts Fantomas's Oak syntax tree, comment handling and printing pipeline to Clef conventions.
 
 ## Formatting scope
 
@@ -40,8 +38,9 @@ HelloArty and HelloWayland. Broader support requires a Clef parser adapter.
 
 `Calque.Incremental` binds each request to an immutable document revision and
 formatting configuration. It shares work between consumers, supports
-cancellation and rejects superseded results. Bozzetto uses this API to provide
-formatting previews alongside Composer's incremental compilation sessions.
+cancellation and rejects superseded results. The [Bozzetto worker](https://forge.brdpt.dev/FidelityFramework/Bozzetto/src/branch/main/src/Bozzetto.Composer/FormatterSession.fs) uses this API for formatting previews.
+In the Lattice VS Code client, select a Bozzetto project session and run
+**Lattice: Preview Calque Formatting** to compare a buffer with the formatter's output.
 Applying a preview requires a current source revision; compiler diagnostics,
 proofs and execution remain owned by the compiler workflow.
 
